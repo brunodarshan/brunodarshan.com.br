@@ -1,133 +1,235 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darshan | Engenheiro de Software</title>
-    
+    <title>Bruno Darshan | Engenheiro de Software Sênior</title>
+    <meta name="description" content="Bruno Darshan, Engenheiro de Software Sênior com 8+ anos em backend: Ruby on Rails, Java, Kotlin, Node.js, AWS e sistemas distribuídos. Teresina, PI · disponível para trabalho remoto.">
+    <link rel="canonical" href="https://brunodarshan.com.br/">
+
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://brunodarshan.com.br/">
+    <meta property="og:title" content="Bruno Darshan | Engenheiro de Software Sênior">
+    <meta property="og:description" content="8+ anos em backend: Ruby on Rails, Java, Kotlin, Node.js, AWS e sistemas distribuídos. Disponível para trabalho remoto.">
+    <meta property="og:image" content="https://brunodarshan.com.br/image.jpg">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='18' font-weight='700' fill='%23fff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Lora', 'serif'],
-                    },
-                    colors: {
-                        background: '#FAFAFA', // Um branco sujo, muito confortável
-                        surface: '#FFFFFF',
-                        primary: '#171717', // Quase preto
-                        secondary: '#525252', // Cinza médio
-                        accent: '#2563EB', // Azul sóbrio apenas para links interativos
-                    }
-                }
-            }
-        }
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
     <style>
-        body {
-            background-color: theme('colors.background');
-            color: theme('colors.primary');
+        :root {
+            --background: #FAFAFA;
+            --surface: #FFFFFF;
+            --primary: #171717;
+            --secondary: #525252;
+            --accent: #2563EB;
+            --line: rgba(23, 23, 23, 0.1);
         }
-        
-        ::selection {
-            background-color: theme('colors.primary');
-            color: theme('colors.surface');
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--background);
+            color: var(--primary);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+        ::selection { background-color: var(--primary); color: var(--surface); }
+        a { color: inherit; }
+
+        .wrap { width: 100%; max-width: 48rem; margin: 0 auto; padding: 0 1.5rem; }
+        header.wrap { padding-top: 3rem; padding-bottom: 3rem; }
+        .logo { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+        main.wrap { flex-grow: 1; }
+
+        section { padding: 2rem 0; border-bottom: 1px solid var(--line); }
+        section:last-child { border-bottom: 0; }
+
+        .avatar { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(0,0,0,.05); margin-bottom: 2rem; }
+        h1 { font-size: 2.25rem; line-height: 1.15; font-weight: 700; margin: 0 0 1rem; }
+        .role { font-size: 1.05rem; font-weight: 500; color: var(--secondary); margin: 0 0 2rem; }
+        .role .status { display: inline-flex; align-items: center; gap: .4rem; color: var(--primary); }
+        .role .dot { width: .55rem; height: .55rem; border-radius: 50%; background: #16A34A; }
+        h2 { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+        .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--secondary); margin: 0 0 1.25rem; }
+        .prose { font-family: 'Lora', serif; font-size: 1.25rem; line-height: 1.65; color: var(--secondary); max-width: 42rem; margin: 0 0 2rem; }
+        .prose:last-child { margin-bottom: 0; }
+
+        .companies { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+        .companies span { display: block; font-weight: 400; font-size: .85rem; color: var(--secondary); }
+
+        .case { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.5rem; margin-bottom: 1rem; }
+        .case h3 { font-size: 1.05rem; margin: 0 0 .25rem; }
+        .case .where { font-size: .85rem; color: var(--secondary); margin: 0 0 1rem; }
+        .case p { font-family: 'Lora', serif; font-size: 1.05rem; line-height: 1.6; color: var(--secondary); margin: 0 0 .5rem; }
+        .case p:last-child { margin-bottom: 0; }
+        .case strong { color: var(--primary); font-family: 'Inter', sans-serif; font-weight: 600; font-size: .9rem; }
+
+        .stack { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+        .stack li { font-size: .875rem; font-weight: 500; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+
+        .en { font-size: 1rem; color: var(--secondary); max-width: 42rem; margin: 0; }
+
+        footer.wrap { padding-top: 3rem; padding-bottom: 5rem; margin-top: auto; }
+        .contact { background: var(--primary); color: var(--surface); padding: 2rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 2rem; }
+        .contact h2 { font-size: 1.5rem; margin: 0 0 .5rem; }
+        .contact p { margin: 0; opacity: .75; }
+        .links { display: flex; flex-direction: column; gap: .75rem; font-weight: 500; }
+        .links a { display: inline-flex; align-items: center; gap: .5rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255,255,255,.3); transition: color .2s; }
+        .links a .caret { font-family: ui-monospace, monospace; opacity: 0; transition: opacity .2s; }
+        .links a:hover, .links a:focus-visible { color: #93B4F8; text-decoration-color: currentColor; }
+        .links a:hover .caret, .links a:focus-visible .caret { opacity: 1; }
+
+        #float-contact-btn {
+            position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 50;
+            width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%;
+            background: var(--primary); color: #fff; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,.2);
+            transition: opacity .5s, transform .15s;
+        }
+        #float-contact-btn:hover { transform: scale(1.1); }
+        #float-contact-btn:active { transform: scale(.95); }
+
+        @media (min-width: 768px) {
+            header.wrap { padding-top: 4rem; padding-bottom: 4rem; }
+            section { padding: 3rem 0; }
+            h1 { font-size: 3rem; }
+            .contact { padding: 3rem; flex-direction: row; justify-content: space-between; align-items: center; }
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col font-sans">
+<body>
 
-    <header class="w-full max-w-3xl mx-auto px-6 py-12 md:py-16 flex justify-start items-center">
-        <div class="font-bold text-xl tracking-tight">Darshan.</div>
+    <header class="wrap">
+        <div class="logo">Darshan.</div>
     </header>
 
-    <main class="w-full max-w-3xl mx-auto px-6 flex-grow">
-        
-        <section class="py-8 md:py-12 border-b border-primary/10">
-            <img src="./image.jpg" alt="Foto de Darshan" class="w-20 h-20 md:w-24 md:h-24 rounded-full mb-8 object-cover shadow-sm border border-primary/10">
-            
-            <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-8">
-                Sou o Darshan e eu desenvolvo software.
-            </h1>
-            <p class="text-xl text-secondary leading-relaxed max-w-2xl font-serif mb-8">
+    <main class="wrap">
+
+        <section>
+            <img src="./image.jpg" alt="Foto de Bruno Darshan" class="avatar" width="96" height="96">
+            <h1>Sou o Bruno Darshan e eu desenvolvo software.</h1>
+            <p class="role">
+                Engenheiro de Software Sênior · 8+ anos em backend · Teresina, PI ·
+                <span class="status"><span class="dot" aria-hidden="true"></span>disponível para trabalho remoto</span>
+            </p>
+            <p class="prose">
                 Atuo projetando sistemas que precisam funcionar sob estresse. Com foco na resiliência da arquitetura e no valor para o negócio.
             </p>
-            <h3 class="text-xl font-bold mb-3">
-                Desenvolver software é evitar que o caos tome conta.
-            </h3>
 
-            <p class="text-xl text-secondary leading-relaxed max-w-2xl font-serif mb-8">
+            <h2>Desenvolver software é evitar que o caos tome conta.</h2>
+            <p class="prose">
                 Um sistema em produção é como uma estrada de terra esburacada: o ambiente é hostil e a arquitetura precisa aguentar o tranco, por isso projeto e mantenho sistemas flexíveis e escaláveis. Foco em arquiteturas que processam grandes volumes sem gargalos.
             </p>
-            <h3 class="text-xl font-bold mb-3">Você só gerencia o que visualiza</h3>
-            <p class="text-xl text-secondary leading-relaxed max-w-2xl font-serif mb-8">
+
+            <h2>Você só gerencia o que visualiza</h2>
+            <p class="prose">
                 Métricas, logs e tracing para garantir que a saúde do sistema seja monitorada de forma proativa. Menos tempo apagando incêndio, mais previsibilidade e mais dados estratégicos.
             </p>
 
-            <h3 class="text-xl font-bold mb-3">Liderança Pragmática</h3>
-            <p class="text-xl text-secondary leading-relaxed max-w-2xl font-serif mb-8">
+            <h2>Liderança Pragmática</h2>
+            <p class="prose">
                 Atuo como ponte entre as necessidades do negócio e a execução da engenharia. Gosto de remover o ruído do caminho do time, eliminando complexidade inútil e focando em entregas contínuas de valor.
             </p>
-            </div>
         </section>
+
+        <section aria-labelledby="onde">
+            <h2 id="onde" class="eyebrow">Onde trabalhei</h2>
+            <ul class="companies">
+                <li>Vindi <span>pagamentos e cobrança recorrente</span></li>
+                <li>OLX Brasil · Zap Imóveis <span>distribuição de leads B2B</span></li>
+                <li>Bionexo <span>compras hospitalares</span></li>
+                <li>Jus.com.br <span>legal tech, alto tráfego</span></li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="casos">
+            <h2 id="casos" class="eyebrow">Alguns casos</h2>
+
+            <article class="case">
+                <h3>A tela mais usada estava lenta, e ninguém tinha aberto chamado</h3>
+                <p class="where">Bionexo · Ruby on Rails, React, PostgreSQL</p>
+                <p><strong>Problema</strong> Na tela principal da plataforma de compras hospitalares, cada item da lista consultava o serviço de permissões sozinho: N itens, N requisições.</p>
+                <p><strong>Ação</strong> Encontrei o padrão revisando o código de um colega. Carreguei os registros da página de uma vez, validei as permissões numa única chamada e filtrei em memória.</p>
+                <p><strong>Resultado</strong> O carregamento da tela caiu de forma significativa. No dia seguinte, o Diretor de Produto veio agradecer.</p>
+            </article>
+
+            <article class="case">
+                <h3>Migrar clientes sem big-bang</h3>
+                <p class="where">OLX Brasil · Java, Kotlin, AWS SQS FIFO + DLQ</p>
+                <p><strong>Problema</strong> O sistema de distribuição de leads do Zap Imóveis precisava levar os clientes B2B para o novo Gestor de Leads, com regras de negócio complexas e alto volume.</p>
+                <p><strong>Ação</strong> Rollout incremental: clientes piloto, feature flags e lotes de clientes. Nas filas, SQS FIFO com dead-letter queue para garantir ordem estrita e entrega.</p>
+                <p><strong>Resultado</strong> Clientes migrados por etapas, primeiro os pilotos e depois em lotes, sem uma virada única.</p>
+            </article>
+
+            <article class="case">
+                <h3>Pagamento não pode ser processado duas vezes</h3>
+                <p class="where">Vindi · Ruby on Rails, Sidekiq, Redis</p>
+                <p><strong>Problema</strong> Webhooks de pagamento podem chegar repetidos ou falhar na entrega.</p>
+                <p><strong>Ação</strong> Processamento de webhooks com idempotência e resiliência a falhas de entrega, e mecanismos de conciliação financeira entre sistemas.</p>
+                <p><strong>Resultado</strong> Cobranças recorrentes e assinaturas com rastreabilidade das transações e integridade dos dados.</p>
+            </article>
+        </section>
+
+        <section aria-labelledby="stack">
+            <h2 id="stack" class="eyebrow">Stack</h2>
+            <ul class="stack">
+                <li>Ruby on Rails</li><li>Java</li><li>Kotlin</li><li>Node.js · TypeScript</li><li>Python</li>
+                <li>PostgreSQL</li><li>MySQL</li><li>Redis</li><li>Sidekiq</li>
+                <li>AWS (SQS, SNS)</li><li>Apache Kafka</li><li>Terraform</li><li>Docker</li><li>Kubernetes</li>
+                <li>Datadog</li><li>New Relic</li><li>Grafana</li><li>React</li><li>Claude Code · MCP</li>
+            </ul>
+        </section>
+
+        <section aria-labelledby="english" lang="en">
+            <h2 id="english" class="eyebrow">In English</h2>
+            <p class="en">
+                Senior Software Engineer with 8+ years in backend development: Ruby on Rails, Java, Kotlin and Node.js, on AWS, with event-driven systems, observability and on-call experience in fintech, real estate, healthcare and legal tech. Based in Brazil (UTC-3), open to remote roles. Professional working English.
+                <a href="https://resume.brunodarshan.com.br">Full resume</a>.
+            </p>
+        </section>
+
     </main>
 
-    <!-- Botão flutuante de contato -->
-    <button
-        id="float-contact-btn"
-        onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })"
-        aria-label="Ir para contato"
-        class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-primary text-white rounded-full shadow-xl flex items-center justify-center transition-opacity duration-500 hover:scale-110 active:scale-95 transition-transform"
-    >
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <button id="float-contact-btn" type="button" aria-label="Ir para contato"
+        onclick="document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
         </svg>
     </button>
 
-    <footer id="contact" class="w-full max-w-3xl mx-auto px-6 py-12 md:py-20 mt-auto">
-        <div class="bg-primary text-surface p-8 md:p-12 rounded-2xl flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <footer id="contact" class="wrap">
+        <div class="contact">
             <div>
-                <h2 class="text-2xl font-bold mb-2">Vamos conversar?</h2>
+                <h2>Vamos conversar?</h2>
+                <p>Aberto a vagas remotas de backend e full stack.</p>
             </div>
-            
-            <div class="flex flex-col gap-3 font-medium">
-                <a href="mailto:brunodarshan@gmail.com" class="group flex items-center gap-2 hover:text-accent transition-colors underline underline-offset-4 decoration-surface/30 hover:decoration-accent">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono">&gt;</span>E-mail
-                </a>
-                <a href="https://www.linkedin.com/in/brunodarshan/" class="group flex items-center gap-2 hover:text-accent transition-colors underline underline-offset-4 decoration-surface/30 hover:decoration-accent">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono">&gt;</span>LinkedIn
-                </a>
-                <a href="https://resume.brunodarshan.com.br" class="group flex items-center gap-2 hover:text-accent transition-colors underline underline-offset-4 decoration-surface/30 hover:decoration-accent">
-                    <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono">&gt;</span>Acesse meu currículo
-                </a>
+            <div class="links">
+                <a href="mailto:brunodarshan@gmail.com"><span class="caret" aria-hidden="true">&gt;</span>E-mail</a>
+                <a href="https://www.linkedin.com/in/brunodarshan/"><span class="caret" aria-hidden="true">&gt;</span>LinkedIn</a>
+                <a href="https://resume.brunodarshan.com.br"><span class="caret" aria-hidden="true">&gt;</span>Acesse meu currículo</a>
             </div>
         </div>
     </footer>
+
     <script>
         const floatBtn = document.getElementById('float-contact-btn');
         const contactSection = document.getElementById('contact');
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.intersectionRatio >= 0.5) {
-                    floatBtn.style.opacity = '0';
-                    floatBtn.style.pointerEvents = 'none';
-                } else {
-                    floatBtn.style.opacity = '1';
-                    floatBtn.style.pointerEvents = 'auto';
-                }
-            },
-            { threshold: 0.5 }
-        );
-
-        observer.observe(contactSection);
+        new IntersectionObserver(([entry]) => {
+            const hide = entry.intersectionRatio >= 0.5;
+            floatBtn.style.opacity = hide ? '0' : '1';
+            floatBtn.style.pointerEvents = hide ? 'none' : 'auto';
+        }, { threshold: 0.5 }).observe(contactSection);
     </script>
 </body>
 </html>
