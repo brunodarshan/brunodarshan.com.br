@@ -77,7 +77,6 @@
         .case .more { font-family: 'Inter', sans-serif; font-size: .95rem; font-weight: 500; margin-top: 1rem; }
         .case .more a, .talk a { color: var(--accent); text-underline-offset: 3px; }
         .talk { color: var(--secondary); margin: 1.5rem 0 0; }
-        .case strong { color: var(--primary); font-family: 'Inter', sans-serif; font-weight: 600; font-size: .9rem; }
 
         .stack { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
         .stack li { font-size: .875rem; font-weight: 500; padding: .35rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
@@ -181,36 +180,28 @@
             <h2 id="casos" class="eyebrow">Alguns casos</h2>
 
             <article class="case">
-                <h3>A tela mais usada estava lenta, e ninguém tinha aberto chamado</h3>
+                <h3>Como uma revisão de código acelerou a tela mais usada</h3>
                 <p class="where">Bionexo · Ruby on Rails, React, PostgreSQL</p>
-                <p><strong>Problema</strong> Na tela principal da plataforma de compras hospitalares, cada item da lista consultava o serviço de permissões sozinho: N itens, N requisições.</p>
-                <p><strong>Ação</strong> Encontrei o padrão revisando o código de um colega. Carreguei os registros da página de uma vez, validei as permissões numa única chamada e filtrei em memória.</p>
-                <p><strong>Resultado</strong> O carregamento da tela caiu de forma significativa. No dia seguinte, o Diretor de Produto veio agradecer.</p>
+                <p>Cada item da lista fazia sua própria consulta de permissão. Juntei todas em uma só, e no dia seguinte o Diretor de Produto veio agradecer.</p>
             </article>
 
             <article class="case">
-                <h3>Migrar clientes sem big-bang</h3>
+                <h3>Como migrar clientes sem virar a chave de uma vez</h3>
                 <p class="where">OLX Brasil · Java, Kotlin, AWS SQS FIFO + DLQ</p>
-                <p><strong>Problema</strong> O sistema de distribuição de leads do Zap Imóveis precisava levar os clientes B2B para o novo Gestor de Leads, com regras de negócio complexas e alto volume.</p>
-                <p><strong>Ação</strong> Rollout incremental: clientes piloto, feature flags e lotes de clientes. Nas filas, SQS FIFO com dead-letter queue para garantir ordem estrita e entrega.</p>
-                <p><strong>Resultado</strong> Clientes migrados por etapas, primeiro os pilotos e depois em lotes, sem uma virada única.</p>
+                <p>Primeiro foram os clientes piloto, depois os demais, em lotes, com feature flags e filas que mantêm a ordem das mensagens.</p>
             </article>
 
             <article class="case">
-                <h3>Pagamento não pode ser processado duas vezes</h3>
+                <h3>Como não processar o mesmo pagamento duas vezes</h3>
                 <p class="where">Vindi · Ruby on Rails, Sidekiq, Redis</p>
-                <p><strong>Problema</strong> Webhooks de pagamento podem chegar repetidos ou falhar na entrega.</p>
-                <p><strong>Ação</strong> Processamento de webhooks com idempotência e resiliência a falhas de entrega, e mecanismos de conciliação financeira entre sistemas.</p>
-                <p><strong>Resultado</strong> Cobranças recorrentes e assinaturas com rastreabilidade das transações e integridade dos dados.</p>
+                <p>Webhooks de pagamento chegam repetidos ou nem chegam. A solução foi idempotência no processamento e conciliação entre os sistemas.</p>
             </article>
 
             <article class="case">
-                <h3>Avisar antes que o notebook desligue por calor</h3>
+                <h3>Como um superaquecimento virou um widget para Linux</h3>
                 <p class="where">Projeto próprio · Python, Qt, Linux</p>
-                <p><strong>Problema</strong> Meu notebook se desliga aos 84&nbsp;°C para se proteger, mas o limite informado pelo sensor da CPU é 105&nbsp;°C.</p>
-                <p><strong>Ação</strong> Criei o ThermoRing, um anel de temperatura na bandeja do Linux que acompanha o sensor mais próximo do próprio limite.</p>
-                <p><strong>Resultado</strong> Versão 1.0 publicada, gratuita, em português e inglês, com instalador para Ubuntu, Mint e Debian e um comando para as outras distribuições.</p>
-                <p class="more"><a href="casos/thermoring/">Ler o caso completo</a></p>
+                <p>Meu notebook se desliga aos 84&nbsp;°C. Criei um anel na bandeja do sistema que avisa antes.</p>
+                <p class="more"><a href="thermoring/">Conhecer e baixar o ThermoRing</a></p>
             </article>
 
             <p class="talk">Posso contar mais sobre qualquer um desses casos. <a href="#contact">Fale comigo</a>.</p>
