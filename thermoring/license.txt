@@ -1,0 +1,17 @@
+ThermoRing - Copyright (c) 2026 Bruno Darshan. All rights reserved.
+
+You may download and use ThermoRing free of charge, for personal or commercial
+purposes, on any number of computers. You may share the official download page.
+
+You may not sell it, or redistribute modified versions of it, without written
+permission from the author.
+
+Nothing here restricts your rights over the third-party components listed in
+THIRD-PARTY.txt, which have their own licenses. In particular, you may replace
+the Qt, PySide6 and Shiboken6 libraries with modified versions, and reverse
+engineer ThermoRing to debug such modifications, as the GNU LGPL v3 provides.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. It displays
+readings reported by the computer and does not control its temperature. To the
+extent permitted by law, the author is not liable for any damage arising from
+its use.
